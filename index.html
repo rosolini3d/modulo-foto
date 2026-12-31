@@ -247,7 +247,7 @@ $('crea').onclick = async () => {
     E.replaceChildren(el('strong', { textContent: `Invio in corso: ${cosa}, ${(zip.size / 1e6).toFixed(1).replace('.', ',')} MB...` }));
     try {
       const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(new Blob([zip])); });
-      const risp = await fetch(IMPOSTAZIONI.endpoint, { method: 'POST', body: JSON.stringify({ token: IMPOSTAZIONI.token, zipBase64: b64, vie: [...new Set(R.map(r => r.via))], numeroFoto: quante, firma: $('nome').value.trim() }) });
+      const risp = await fetch(IMPOSTAZIONI.endpoint, { method: 'POST', body: JSON.stringify({ token: IMPOSTAZIONI.token, zipBase64: b64, vie: [...new Set(R.map(r => r.via))], numeroFoto: V.link.length ? cosa : quante, firma: $('nome').value.trim() }) });
       const esito = await risp.json();
       if (!esito.ok) throw new Error(esito.errore || 'invio fallito');
       E.replaceChildren(el('strong', { textContent: `Inviato: ${cosa}. Grazie!` }), el('p', { textContent: 'Abbiamo ricevuto tutto. Ogni casa fa il paese.' }));
